@@ -1,7 +1,9 @@
 # 插件说明
 
-本插件 TimesLimitedShop 使用BaseAPI表单提供了基岩版商店功能，需要使用MySQL数据库，支持购买次数限制、配置自动补全和保存手中物品到商店等额外功能。
+本插件 TimesLimitedShop 使用BaseAPI表单提供了基岩版商店功能，需要使用MySQL数据库，
+支持购买次数限制、配置自动补全和保存手中物品到商店等额外功能。
 BaseAPI接入文档：https://github.com/zhiyunxigua/BaseAPI/blob/master/docs/FORM.md
+配置介绍详情见默认配置文件注释
 
 # 权限
 
@@ -9,7 +11,7 @@ BaseAPI接入文档：https://github.com/zhiyunxigua/BaseAPI/blob/master/docs/FO
 默认管理员权限: tlshop.admin
 折扣权限: tlshop.group.<组别>
 拥有 tlshop.group.<组别> 权限的玩家将获得对应折扣 越往下优先级越高
-如 tlshop.group.vip6 拥有6折， 同时拥有 tlshop.discounts.customgroup 的玩家拥有77折权限（越往下优先级越高）
+如默认配置中 tlshop.group.vip6 拥有6折， 同时拥有 tlshop.discounts.customgroup 的玩家拥有77折权限（越往下优先级越高）
 你也可以在config.yml中自定义折扣组别
 
 # 命令
