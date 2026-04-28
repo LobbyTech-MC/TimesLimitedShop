@@ -1,6 +1,7 @@
 # 插件说明
 
 本插件 TimesLimitedShop 使用BaseAPI表单提供了基岩版商店功能，需要使用MySQL数据库，支持购买次数限制、配置自动补全和保存手中物品到商店等额外功能。
+BaseAPI接入文档：https://github.com/zhiyunxigua/BaseAPI/blob/master/docs/FORM.md
 
 # 权限
 
