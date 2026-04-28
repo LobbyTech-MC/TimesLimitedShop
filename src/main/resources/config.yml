@@ -1,0 +1,23 @@
+mysql:
+  host: '127.0.0.1'
+  port: '11111'
+  database: minecraft
+  tablePrefix: tlshop_
+  user: dbuser
+  password: dbpwd
+  useSSL: false
+  maxConnection: 10
+discounts: #拥有tlshop.group.<组别> 的玩家将获得对应折扣 越往下优先级越高
+           #如 tlshop.group.vip6 拥有6折， 同时拥有tlshop.discounts.customgroup 的玩家拥有77折权限（越往下优先级越高）
+  default: 1.0
+  vip1: 0.95
+  vip2: 0.90
+  vip3: 0.85
+  vip4: 0.80
+  vip5: 0.75
+  vip6: 0.70
+  vip7: 0.65
+  vip8: 0.60
+  vip9: 0.55
+  vip10: 0.50
+  customgroup: 0.77

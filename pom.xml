@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>me.timeslimitedshop</groupId>
+    <artifactId>TimesLimitedShop</artifactId>
+
+    <version>1.0.4</version>
+    <inceptionYear>2026</inceptionYear>
+    <packaging>jar</packaging>
+
+
+    <properties>
+        <qceconomy-systemPath>C:\Users\11877\Documents\GitHub\TimesLimitedShop\libs\qceconomy-1.0.0.jar</qceconomy-systemPath>
+        <BaseAPI-systemPath>C:\Users\11877\Documents\GitHub\TimesLimitedShop\libs\BaseAPI-1.0.1.jar</BaseAPI-systemPath>
+        <!-- UTF-8 is our standard encoding for source files -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Target Java 21 -->
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+
+        <maven.settings.file>${project.basedir}/.mvn/settings.xml</maven.settings.file>
+
+        <!-- Paper properties -->
+        <paper.version>1.21.1</paper.version>
+        <paper.javadocs>https://papermc.io/javadocs</paper.javadocs>
+    </properties>
+
+
+    <!-- Repositories that host our dependencies -->
+    <!-- Well, any that aren't found on maven-central. -->
+    <repositories>
+        <repository>
+            <!-- PaperLib -->
+            <id>paper-repo</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>opencollab-snapshot</id>
+            <url>https://repo.opencollab.dev/main/</url>
+        </repository>
+    </repositories>
+
+    <build>
+        <!-- /src/main/java/ contains all sources (production code) -->
+        <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+
+        <!-- The default goal for compiling is "clean package" -->
+        <defaultGoal>clean package</defaultGoal>
+
+        <!-- The name of the final jar -->
+        <finalName>${project.name}-${project.version}</finalName>
+
+        <plugins>
+            <plugin>
+                <!-- Compiler plugin -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+
+                <configuration>
+                    <excludes>
+                        <!-- package info files are only important for Javadocs -->
+                        <!-- We can safely exclude them from the final jar -->
+                        <exclude>**/package-info.java</exclude>
+                    </excludes>
+                    <source>21</source>
+                    <target>21</target>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.36</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <!-- Dependency shading -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+
+
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            
+        </plugins>
+
+        <!-- 私有 Maven Repo 发布相关组件 -->
+
+        <resources>
+            <!-- Resources we want to include, e.g. configs or language files -->
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+
+                <includes>
+                    <include>plugin.yml</include>
+                    <include>config.yml</include>
+                    <include>categorys.yml</include>
+                    <include>shops/*.yml</include>
+                </includes>
+            </resource>
+
+            <!-- We also want to include our LICENSE file -->
+            <resource>
+                <directory>${basedir}</directory>
+                <filtering>false</filtering>
+
+                <includes>
+                    <include>LICENSE</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
+
+    <dependencies>
+        <!-- Hard dependencies -->
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.36</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Shaded packages -->
+        <dependency>
+            <groupId>io.papermc</groupId>
+            <artifactId>paperlib</artifactId>
+            <version>1.0.8</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>5.1.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.7</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.zhiyunxigua</groupId>
+            <artifactId>BaseAPI</artifactId>
+            <version>1.0.1</version>
+            <scope>system</scope>
+            <systemPath>${BaseAPI-systemPath}</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>me.qceconomy</groupId>
+            <artifactId>qceconomy</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${qceconomy-systemPath}</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.geysermc.geyser</groupId>
+            <artifactId>api</artifactId>
+            <version>2.9.0-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.geysermc.floodgate</groupId>
+            <artifactId>api</artifactId>
+            <version>2.2.4-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>5.3.27</version>
+        </dependency>
+
+        
+        
+    </dependencies>
+</project>

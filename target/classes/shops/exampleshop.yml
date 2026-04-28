@@ -1,0 +1,45 @@
+shopname: "§2自定义商店"
+rows: 4 # 箱子界面总行数
+shopinfo: "§e请选择商品"
+items:
+  itemid1:  # 商店id（商店文件名）和物品id可自定义，可把物品拿在手上输入/tlshop saveitem <商店id> <物品id> 来快速新建物品，
+            #一旦设置好后不可随意更改, 否则会影响（重置）可购买次数
+    material: paper #若useSavedItem 为false 则使用material物品，若itemImage为"", 则使用material材质显示
+    displayname: "§6宝藏"
+    info: #点击物品后的界面描述提示
+      - "§6购买价格§7: §a%buyprice% §e%cointype%"
+      - "§7[ 剩余可购买数量: %buytimesleft% ]"
+      - "§d回收价格§7: §a%sellprice% §e%cointype%"
+      - "§7[ 剩余可回收数量: %selltimesleft% ]"
+    lore: # 基岩版仅显示前1行
+      - "§6购买价格§7: §a%buyprice% §e%cointype%  §d回收价格§7: §a%sellprice% §e%cointype%"
+    cointype: "金币"
+    buyprice: 5.0  # <0 表示无法购买
+    sellprice: 2.5  # <0 表示无法出售
+    maxbuytimes: 10  # <0 表示无限
+    maxselltimes: 10 # <0 表示无限
+    refreshtime: "04:00:00"  # 置空表示永不刷新 refreshtime: ""
+    slot: 20 # 仅Java版
+    itemImageType: "URL" #""表示无 #URL "https://github.com/GeyserMC.png?size=200" 或 PATH "textures/map/map_background.png"
+    itemImage: "" #""表示无
+    singleItem: false # 是否为单个物品 若为true, 则物品数量为1且不会出现数量选择
+    useSavedItem: true # true 表示使用保存的物品，否则表示使用material 或 performCommand（仅购买）
+    savedItem: []
+  itemid2:
+    material: paper #若有图片则优先使用图片
+    displayname: "§6宝藏"
+    info: ""
+    lore: # 基岩版仅显示前2行
+      - "§6点击查看宝藏物品"
+    cointype: "金币"
+    buyprice: 5.0 # <0 表示无法购买
+    sellprice: -1.0 # <0 表示无法出售
+    maxbuytimes: 10
+    maxselltimes: 10
+    refreshtime: "04:00:00"  # 置空表示永不刷新 refreshtime: ""
+    slot: 20 # 仅Java版
+    itemImageType: "PATH" #""表示无 #URL "https://github.com/GeyserMC.png?size=200" 或 PATH "textures/map/map_background.png"
+    itemImage: "textures/map/map_background.png" #""表示无
+    singleItem: true # 是否为单个物品 若为true, 则物品数量为1且不会出现数量选择
+    useSavedItem: false
+    savedItem: []

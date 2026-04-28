@@ -1,0 +1,16 @@
+# Name and version
+name: TimesLimitedShop
+version: ${project.version}
+
+
+main: me.timesLimitedShop.TimesLimitedShop
+api-version: '1.21'
+
+depend:
+  - BaseAPI
+  
+commands:
+  timeslimitedshop:
+    description: 商店指令
+    aliases: tlshop
+    usage: '/tlshop open <商店id> [玩家名]'
